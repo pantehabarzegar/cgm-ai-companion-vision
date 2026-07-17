@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Futuristic 12-Page Horizontal Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-900: #003b8f;
+      --blue-800: #0050bf;
+      --blue-700: #1b66d1;
+      --ink: #0a1b3a;
+      --text: #1f2e48;
+      --white: #ffffff;
+      --glass: rgba(255, 255, 255, 0.56);
+      --glass-strong: rgba(255, 255, 255, 0.76);
+      --border: rgba(255, 255, 255, 0.75);
+      --shadow: 0 24px 60px rgba(0, 59, 143, 0.2);
+      --radius-xl: 28px;
+      --radius-lg: 18px;
+      --transition: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      background:
+        radial-gradient(1200px 900px at -10% -20%, rgba(0, 59, 143, 0.22), transparent 60%),
+        radial-gradient(1000px 700px at 120% 100%, rgba(27, 102, 209, 0.16), transparent 62%),
+        linear-gradient(160deg, #f8fbff, #eef4ff 45%, #f7faff);
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.85), rgba(215, 232, 255, 0.3));
+      backdrop-filter: blur(8px);
+      box-shadow: 0 14px 40px rgba(0, 59, 143, 0.16);
+      animation: drift 14s ease-in-out infinite;
+    }
+
+    .orb.o1 { width: 190px; height: 190px; top: 8%; left: 6%; animation-delay: 0s; }
+    .orb.o2 { width: 130px; height: 130px; top: 70%; left: 18%; animation-delay: -4s; }
+    .orb.o3 { width: 220px; height: 220px; top: 20%; right: 8%; animation-delay: -2s; }
+    .orb.o4 { width: 150px; height: 150px; top: 72%; right: 22%; animation-delay: -6s; }
+    .orb.o5 { width: 100px; height: 100px; top: 42%; left: 48%; animation-delay: -8s; }
+
+    @keyframes drift {
+      0%,
+      100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -26px, 0) scale(1.06); }
+    }
+
+    .site {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .site::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .site::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, var(--blue-900), var(--blue-700));
+      border-radius: 999px;
+    }
+
+    .page {
+      position: relative;
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100vh;
+      scroll-snap-align: start;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 2.4vw, 34px);
+      isolation: isolate;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 10% 6%;
+      border-radius: 40px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.36), rgba(0, 80, 191, 0.08));
+      filter: blur(1px);
+      z-index: -1;
+    }
+
+    .content {
+      width: min(1100px, 100%);
+      min-height: min(700px, 92vh);
+      border-radius: var(--radius-xl);
+      padding: clamp(20px, 3vw, 40px);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(14px, 2vw, 26px);
+      opacity: 0.28;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .page.is-active .content {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .left,
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-900);
+      background: var(--glass-strong);
+      border: 1px solid rgba(0, 59, 143, 0.18);
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      line-height: 1.02;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      font-size: clamp(2rem, 4.4vw, 4.3rem);
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.65;
+      font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+      max-width: 60ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0, 59, 143, 0.14);
+      box-shadow: 0 10px 30px rgba(0, 59, 143, 0.12);
+      transform: translateY(0);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(0, 59, 143, 0.18);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--blue-900);
+    }
+
+    .card small {
+      color: #35537f;
+      line-height: 1.5;
+      display: block;
+    }
+
+    .accent {
+      display: inline-block;
+      color: var(--accent, var(--blue-700));
+    }
+
+    .actions {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      transition: transform 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+      box-shadow: 0 8px 24px rgba(0, 59, 143, 0.16);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    .btn.primary {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(120deg, var(--blue-900), var(--blue-700));
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .page-indicator {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #35537f;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(0, 59, 143, 0.12);
+    }
+
+    .lang-switch {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 4;
+      display: inline-flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(0, 59, 143, 0.12);
+      box-shadow: 0 10px 24px rgba(0, 59, 143, 0.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      min-width: 44px;
+      height: 34px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--blue-900);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .lang-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(0, 59, 143, 0.08);
+    }
+
+    .lang-btn.is-active {
+      color: #fff;
+      background: linear-gradient(120deg, var(--blue-900), var(--blue-700));
+      box-shadow: 0 8px 20px rgba(0, 59, 143, 0.2);
+    }
+
+    .p1 { --accent: #0b6bcb; }
+    .p2 { --accent: #0060e8; }
+    .p3 { --accent: #2464c8; }
+    .p4 { --accent: #0071b8; }
+    .p5 { --accent: #1b56bf; }
+    .p6 { --accent: #0065a9; }
+    .p7 { --accent: #006fbf; }
+    .p8 { --accent: #2474cf; }
+    .p9 { --accent: #0058d2; }
+    .p10 { --accent: #0169a3; }
+    .p11 { --accent: #2f66b0; }
+    .p12 { --accent: #0054cb; }
+
+    .p2 .content,
+    .p4 .content,
+    .p6 .content,
+    .p8 .content,
+    .p10 .content,
+    .p12 .content {
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    .metric {
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: rgba(0, 59, 143, 0.08);
+      border: 1px solid rgba(0, 59, 143, 0.1);
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--blue-900);
+      font-size: 1.34rem;
+      margin-bottom: 4px;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .highlight {
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(0, 59, 143, 0.1), rgba(255, 255, 255, 0.78));
+      border: 1px solid rgba(0, 59, 143, 0.12);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-visual {
+      display: grid;
+      gap: 14px;
+      align-content: center;
+    }
+
+    .hero-visual .card:nth-child(2) {
+      transform: none;
+      background: linear-gradient(145deg, rgba(0, 59, 143, 0.12), rgba(255, 255, 255, 0.82));
+    }
+
+    .question-box {
+      padding: 18px 20px;
+      border-radius: calc(var(--radius-lg) + 2px);
+      background: linear-gradient(120deg, rgba(0, 59, 143, 0.82), rgba(27, 102, 209, 0.72));
+      color: var(--white);
+      box-shadow: 0 16px 32px rgba(0, 59, 143, 0.22);
+    }
+
+    .question-box strong {
+      display: block;
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      line-height: 1.5;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .moment {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(0, 59, 143, 0.12);
+      box-shadow: 0 8px 24px rgba(0, 59, 143, 0.08);
+    }
+
+    .moment strong {
+      color: var(--blue-900);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1rem;
+    }
+
+    .moment span {
+      line-height: 1.55;
+    }
+
+    .ecosystem-map {
+      position: relative;
+      min-height: 560px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+    }
+
+    .ecosystem-map .card {
+      position: absolute;
+      width: 180px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .ecosystem-map .card:nth-of-type(1) {
+      width: 220px;
+      z-index: 2;
+      background: linear-gradient(140deg, rgba(0, 59, 143, 0.14), rgba(255, 255, 255, 0.9));
+    }
+
+    .ecosystem-map .card:nth-of-type(2) { top: 8px; left: 50%; transform: translateX(-50%); }
+    .ecosystem-map .card:nth-of-type(3) { top: 88px; right: 0; }
+    .ecosystem-map .card:nth-of-type(4) { top: 50%; right: 0; transform: translateY(-50%); }
+    .ecosystem-map .card:nth-of-type(5) { bottom: 88px; right: 0; }
+    .ecosystem-map .card:nth-of-type(6) { bottom: 8px; left: 50%; transform: translateX(-50%); }
+    .ecosystem-map .card:nth-of-type(7) { bottom: 88px; left: 0; }
+    .ecosystem-map .card:nth-of-type(8) { top: 50%; left: 0; transform: translateY(-50%); }
+    .ecosystem-map .card:nth-of-type(9) { top: 88px; left: 0; }
+
+    .connections {
+      position: absolute;
+      inset: 50%;
+      width: 540px;
+      height: 540px;
+      transform: translate(-50%, -50%);
+      overflow: visible;
+      z-index: 0;
+    }
+
+    .connections line {
+      stroke: rgba(0, 59, 143, 0.22);
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .p9 .right.grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .p9 .card small {
+      display: block;
+      line-height: 1.6;
+    }
+
+    .p6 .right {
+      justify-content: flex-end;
+      padding-bottom: clamp(16px, 2.2vh, 28px);
+      transform: translateY(-100px);
+    }
+
+    .p12 .content {
+      grid-template-columns: 1fr;
+    }
+
+    .p12 .right {
+      max-width: 760px;
+      margin: 0 auto;
+      align-items: center;
+      text-align: center;
+    }
+
+    .p12 .right p {
+      max-width: 64ch;
+    }
+
+    .p12 .actions {
+      justify-content: center;
+    }
+
+    @media (max-width: 960px) {
+      .content,
+      .p2 .content,
+      .p4 .content,
+      .p6 .content,
+      .p8 .content,
+      .p10 .content,
+      .p12 .content {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .right {
+        order: 3;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual .card:nth-child(2) {
+        transform: none;
+      }
+
+      .moment {
+        grid-template-columns: 1fr;
+      }
+
+      .ecosystem-map {
+        min-height: auto;
+        gap: 12px;
+        padding: 0;
+      }
+
+      .ecosystem-map .card {
+        position: static;
+        width: 100%;
+        transform: none;
+      }
+
+      .connections {
+        display: none;
+      }
+
+      .p9 .right.grid {
+        grid-template-columns: 1fr;
+      }
+
+      .p6 .right {
+        justify-content: center;
+        padding-bottom: 0;
+        transform: none;
+      }
+
+      .page::before {
+        inset: 6% 3%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .content {
+        border-radius: 20px;
+        padding: 16px;
+      }
+
+      .btn {
+        padding: 10px 14px;
+      }
+
+      .actions {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+    <span class="orb o5"></span>
+  </div>
+
+  <div class="lang-switch" role="group" aria-label="Language selector">
+    <button type="button" class="lang-btn is-active" data-lang="de" aria-pressed="true">DE</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+
+  <main class="site" id="site" aria-label="Horizontal Storytelling Site">
+    <section class="page p1 is-active" data-index="0">
+  <article class="content">
+    <div class="left">
+      <span class="eyebrow">Page 1 · Vision</span>
+
+      <h1>
+        Beyond AI Assistants
+        <span class="accent">A Vision for the Future of Continuous Healthcare</span>
+      </h1>
+
+      <p>
+        Today, AI helps physicians.
+        <br>
+        Tomorrow, AI will continuously care for patients.
+      </p>
+
+      <p>
+        A future where healthcare is not only reactive, 
+        but always present — understanding, supporting, 
+        and connecting patients with personalized guidance 
+        throughout their everyday lives.
+      </p>
+
+      <div class="actions">
+        <button class="btn" data-dir="prev" disabled>
+          Previous Page
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Explore the Vision
+        </button>
+
+        <span class="page-indicator">1 / 12</span>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="hero-visual">
+        <div class="card">
+          <h3>Patient</h3>
+          <small>
+            Connected, empowered, and continuously supported.
+          </small>
+        </div>
+
+
+
+        <div class="card">
+          <h3>Physician</h3>
+          <small>
+            More time for meaningful decisions and human connection.
+          </small>
+        </div>
+        
+
+        <div class="card">
+          <h3>AI Companion</h3>
+          <small>
+            A trusted digital companion that understands health journeys.
+          </small>
+        </div>
+
+        
+      </div>
+    </div>
+  </article>
+</section>
+
+  <section class="page p2" data-index="1">
+  <article class="content">
+
+    <div class="left">
+      <div class="metric">
+        <strong>Aging Society</strong>
+        <small>
+          A growing elderly population creates a rising demand for continuous and personalized healthcare support.
+        </small>
+      </div>
+
+      <div class="metric">
+        <strong>Chronic Diseases</strong>
+        <small>
+          More people are living longer with complex conditions that require ongoing monitoring and guidance.
+        </small>
+      </div>
+
+      <div class="metric">
+        <strong>Healthcare Workforce Gap</strong>
+        <small>
+          Limited availability of physicians and nurses requires intelligent systems that extend human capabilities.
+        </small>
+      </div>
+
+    </div>
+
+
+    <div class="right">
+
+      <span class="eyebrow">Page 2 · Why Now?</span>
+
+      <h2>
+        Why Now?
+        <span class="accent">
+          The Future of Healthcare Is Accelerating
+        </span>
+      </h2>
+
+      <p>
+        Healthcare is entering a fundamental transformation.
+        Aging populations, increasing chronic diseases, and workforce shortages 
+        are creating new challenges that traditional healthcare models cannot solve alone.
+      </p>
+
+      <p>
+        At the same time, artificial intelligence, robotics, and intelligent sensors 
+        are reaching a level of maturity that enables a new era:
+        <strong>Continuous Care.</strong>
+      </p>
+
+      <p class="highlight">
+        The question is no longer whether AI will become part of healthcare —
+        but who will define that future.
+      </p>
+
+
+      <div class="actions">
+        <button class="btn" data-dir="prev">
+          Previous Page
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Next Page
+        </button>
+
+        <span class="page-indicator">
+          2 / 12
+        </span>
+      </div>
+
+    </div>
+
+  </article>
+</section>
+    <section class="page p3" data-index="2">
+  <article class="content">
+
+    <div class="left">
+
+      <span class="eyebrow">Page 3 · Foundation</span>
+
+      <h2>
+        CGM Already Owns
+        <span class="accent">The Foundation</span>
+      </h2>
+
+      <p>
+        The future of continuous healthcare does not start from zero.
+        CGM already combines healthcare expertise, trusted solutions,
+        digital infrastructure, and deep connections between patients,
+        practices, and medical workflows.
+      </p>
+
+      <p>
+        The next step is bringing these capabilities together into an
+        intelligent ecosystem that continuously supports patients and
+        empowers healthcare professionals.
+      </p>
+
+      <p class="highlight">
+        The building blocks already exist.
+      </p>
+
+
+      <div class="actions">
+        <button class="btn" data-dir="prev">
+          Previous Page
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Next Page
+        </button>
+
+        <span class="page-indicator">
+          3 / 12
+        </span>
+      </div>
+
+    </div>
+
+
+    <div class="right grid">
+
+      <div class="card">
+        <h3>Practice Software</h3>
+        <small>
+          Deep integration into daily clinical workflows.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Medical Documentation</h3>
+        <small>
+          Structured healthcare information and clinical knowledge.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Doku Assistant</h3>
+        <small>
+          AI-supported documentation that reduces administrative burden.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Telefon Assistant</h3>
+        <small>
+          Intelligent communication between practices and patients.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Online Reception</h3>
+        <small>
+          Digital access points connecting patients with healthcare.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Cloud Infrastructure</h3>
+        <small>
+          Secure and scalable foundation for intelligent services.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Trust & Security</h3>
+        <small>
+          Healthcare expertise built on reliability and GDPR compliance.
+        </small>
+      </div>
+
+    </div>
+
+  </article>
+</section>
+
+    <section class="page p4" data-index="3">
+  <article class="content">
+
+    <div class="left">
+
+      <span class="eyebrow">Page 4 · The Missing Piece</span>
+
+      <h2>
+        The Missing
+        <span class="accent">Piece</span>
+      </h2>
+
+      <p>
+        Today, healthcare is highly effective when patients are
+        connected with their physicians and healthcare providers.
+      </p>
+
+      <p>
+        But between appointments, between measurements, and between
+        moments of care — there is often no intelligent layer that
+        continuously supports the patient.
+      </p>
+
+      <div class="question-box">
+        <strong>
+          Who supports the patient between appointments?
+        </strong>
+      </div>
+
+
+      <p class="highlight">
+        This is the space where the next generation of healthcare begins.
+      </p>
+
+
+      <div class="actions">
+
+        <button class="btn" data-dir="prev">
+          Previous Page
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Next Page
+        </button>
+
+        <span class="page-indicator">
+          4 / 12
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="right grid">
+
+      <div class="card">
+        <h3>During Appointment</h3>
+        <small>
+          Physician expertise, diagnosis, and treatment decisions.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>After Appointment?</h3>
+        <small>
+          Patients return to daily life with unanswered questions.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Missing Continuity</h3>
+        <small>
+          No intelligent companion connecting health moments together.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Opportunity</h3>
+        <small>
+          Create continuous support between patients and healthcare systems.
+        </small>
+      </div>
+
+    </div>
+
+  </article>
+</section>
+
+   <section class="page p5" data-index="4">
+  <article class="content">
+
+    <div class="left">
+
+      <span class="eyebrow">Page 5 · Introducing AI Companion</span>
+
+      <h2>
+        AI
+        <span class="accent">Companion</span>
+      </h2>
+
+      <p>
+        An intelligent, trusted, and personalized companion that
+        supports patients every day — not only during appointments.
+      </p>
+
+      <p>
+        It understands health journeys, connects everyday signals,
+        and provides meaningful guidance when patients need it most.
+      </p>
+
+      <p>
+        Not another application.
+        <br>
+        Not another dashboard.
+        <br>
+        A continuous healthcare partner.
+      </p>
+
+
+      <div class="actions">
+
+        <button class="btn" data-dir="prev">
+          Previous Page
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Next Page
+        </button>
+
+        <span class="page-indicator">
+          5 / 12
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="right grid">
+
+      <div class="card">
+        <h3>Always Available</h3>
+        <small>
+          Continuous support beyond traditional healthcare moments.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Personalized</h3>
+        <small>
+          Adapts to each patient's individual journey and needs.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Trusted</h3>
+        <small>
+          Designed to support, not replace, healthcare professionals.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Human-Centered AI</h3>
+        <small>
+          Technology translated into simple, understandable guidance.
+        </small>
+      </div>
+
+    </div>
+
+  </article>
+</section>
+   <section class="page p6" data-index="5">
+  <article class="content">
+
+    <div class="left">
+
+      <span class="eyebrow">Page 6 · A Day in the Life</span>
+
+      <h2>
+        A Day Supported by
+        <span class="accent">AI Companion</span>
+      </h2>
+
+      <p>
+        Imagine a future where patients are not alone between healthcare
+        appointments. A trusted companion quietly supports their everyday life.
+      </p>
+
+
+      <div class="timeline">
+
+        <div class="moment">
+          <strong>Morning</strong>
+          <span>
+            Medication reminders and gentle guidance help start the day safely.
+          </span>
+        </div>
+
+        <div class="moment">
+          <strong>Noon</strong>
+          <span>
+            A voice interaction checks wellbeing and provides human-like support.
+          </span>
+        </div>
+
+        <div class="moment">
+          <strong>Afternoon</strong>
+          <span>
+            Changes in behavior, mood, or routine are recognized early.
+          </span>
+        </div>
+
+        <div class="moment">
+          <strong>Evening</strong>
+          <span>
+            Family members receive meaningful updates and reassurance.
+          </span>
+        </div>
+
+        <div class="moment">
+          <strong>Night</strong>
+          <span>
+            A structured summary helps physicians understand the patient's journey.
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="actions">
+
+        <button class="btn" data-dir="prev">
+          Previous Page
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Next Page
+        </button>
+
+        <span class="page-indicator">
+          6 / 12
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="right">
+
+      <div class="card">
+        <h3>Continuous Support</h3>
+        <small>
+          Care does not stop when the appointment ends.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Early Understanding</h3>
+        <small>
+          Small changes become visible before they become crises.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Connected Care</h3>
+        <small>
+          Patients, families, and physicians stay connected.
+        </small>
+      </div>
+
+    </div>
+
+
+  </article>
+</section>
+
+    <section class="page p7" data-index="6">
+  <article class="content">
+
+    <div class="left">
+
+      <span class="eyebrow">Page 7 · Beyond Alzheimer</span>
+
+      <h2>
+        Beyond One Disease.
+        <span class="accent">One Healthcare Platform.</span>
+      </h2>
+
+      <p>
+        Alzheimer’s is only the first example of where continuous AI-supported
+        care can create meaningful impact.
+      </p>
+
+      <p>
+        The same intelligent companion layer can support patients across
+        multiple chronic conditions and healthcare journeys.
+      </p>
+
+
+      <p class="highlight">
+        This is not a single disease solution.
+        <br>
+        It is a scalable healthcare platform.
+      </p>
+
+
+      <div class="actions">
+
+        <button class="btn" data-dir="prev">
+          Previous Page
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Next Page
+        </button>
+
+        <span class="page-indicator">
+          7 / 12
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="right grid">
+
+      <div class="card">
+        <h3>Parkinson</h3>
+        <small>
+          Monitoring progression, routines, and daily challenges.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Depression</h3>
+        <small>
+          Supporting emotional wellbeing and behavioral changes.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Heart Failure</h3>
+        <small>
+          Detecting risks through continuous health patterns.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Diabetes</h3>
+        <small>
+          Turning glucose and lifestyle data into personalized guidance.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>COPD</h3>
+        <small>
+          Supporting respiratory care and early intervention.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Cancer Follow-up</h3>
+        <small>
+          Extending care beyond clinical visits.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Elderly Care</h3>
+        <small>
+          Enabling safer and more independent living.
+        </small>
+      </div>
+
+    </div>
+
+
+  </article>
+</section>
+
+  <section class="page p8" data-index="7">
+  <article class="content">
+
+    <div class="left">
+
+      <span class="eyebrow">Page 8 · The Ecosystem</span>
+
+      <h2>
+        One Intelligent Layer.
+        <span class="accent">
+          Connected Healthcare Ecosystem.
+        </span>
+      </h2>
+
+      <p>
+        CGM AI Companion serves as the intelligent connection layer
+        that brings together patients, healthcare professionals,
+        digital services, and future technologies into one continuous
+        healthcare ecosystem.
+      </p>
+
+      <p class="highlight">
+        From isolated solutions to connected intelligence.
+      </p>
+
+      <div class="actions">
+        <button class="btn" data-dir="prev">
+          Previous Page
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Next Page
+        </button>
+
+        <span class="page-indicator">
+          8 / 12
+        </span>
+      </div>
+
+    </div>
+
+    <div class="right">
+
+      <div class="ecosystem-map">
+
+        <svg class="connections">
+          <line x1="300" y1="300" x2="300" y2="70"/>
+          <line x1="300" y1="300" x2="520" y2="120"/>
+          <line x1="300" y1="300" x2="540" y2="300"/>
+          <line x1="300" y1="300" x2="520" y2="500"/>
+          <line x1="300" y1="300" x2="300" y2="540"/>
+          <line x1="300" y1="300" x2="80" y2="500"/>
+          <line x1="300" y1="300" x2="60" y2="300"/>
+          <line x1="300" y1="300" x2="80" y2="120"/>
+          <line x1="300" y1="300" x2="300" y2="0"/>
+          <line x1="300" y1="300" x2="540" y2="300"/>
+        </svg>
+
+        <div class="card">
+          <h3>CGM AI Companion</h3>
+          <small>
+            The intelligent core connecting the entire healthcare ecosystem.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Patient</h3>
+          <small>
+            Personalized, continuous support throughout daily life.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Family</h3>
+          <small>
+            Meaningful updates and peace of mind for loved ones.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Doctor</h3>
+          <small>
+            Continuous insights for better clinical decisions.
+          </small>
+        </div>
+
+
+        <div class="card">
+          <h3>Telefon Assistant</h3>
+          <small>
+            Intelligent communication between AI and patients.
+          </small>
+        </div>
+
+
+        <div class="card">
+          <h3>Wearables</h3>
+          <small>
+            Continuous health data from everyday activities.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Smart Home Sensors</h3>
+          <small>
+            Environmental insights that improve patient safety.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Future Robotics</h3>
+          <small>
+            Ready for the next generation of assisted healthcare.
+          </small>
+        </div>
+
+        
+        <div class="card">
+          <h3>Doku Assistant</h3>
+          <small>
+            AI-powered documentation integrated into clinical workflows.
+          </small>
+        </div>
+
+      </div>
+
+    </div>
+
+  </article>
+</section>
+
+    <section class="page p9" data-index="8">
+  <article class="content">
+
+    <div class="left">
+
+      <span class="eyebrow">Page 9 · Benefits</span>
+
+      <h2>
+        Creating Value for
+        <span class="accent">Everyone</span>
+      </h2>
+
+      <p>
+        AI Companion creates value across the healthcare ecosystem,
+        empowering patients, supporting physicians, and strengthening
+        CGM's leadership in digital healthcare.
+      </p>
+
+      <p class="highlight">
+        The same platform improves everyday life for patients while giving care teams clearer signals and creating long-term strategic value for CGM.
+      </p>
+
+      <div class="actions">
+        <button class="btn" data-dir="prev">
+          Previous Page
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Next Page
+        </button>
+
+        <span class="page-indicator">
+          9 / 12
+        </span>
+      </div>
+
+    </div>
+
+    <div class="right grid">
+
+      <div class="card">
+        <h3>Patients</h3>
+        <small>
+          ✓ <strong>Greater Independence</strong><br>
+          Better ability to manage everyday life and personal health.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>More Safety & Confidence</strong><br>
+          Continuous support that increases security and peace of mind.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Higher Quality of Life</strong><br>
+          Personalized care that improves wellbeing and long-term health.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Physicians</h3>
+        <small>
+          ✓ <strong>Continuous Patient Insights</strong><br>
+          Ongoing health information for a deeper understanding of each patient.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Better-Informed Clinical Decisions</strong><br>
+          Richer data enables more accurate and confident treatment decisions.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Reduced Administrative Workload</strong><br>
+          Automation of routine tasks allows more time for patient care.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>CGM</h3>
+        <small>
+          ✓ <strong>Next Generation AI Solutions</strong><br>
+          Expanding the portfolio with intelligent healthcare innovations.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Stronger Healthcare Ecosystem</strong><br>
+          Connecting patients, providers, and digital services seamlessly.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Sustainable Competitive Advantage</strong><br>
+          Strengthening CGM's leadership in digital healthcare transformation.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>New Revenue Opportunities</strong><br>
+          Enabling future business models and value-added healthcare services.
+        </small>
+      </div>
+
+    </div>
+
+  </article>
+</section>
+
+    <section class="page p10" data-index="9">
+      <article class="content">
+        <div class="left grid">
+          <div class="card"><h3>Clinical Confidence</h3><small>Structured trend summaries support informed conversations.</small></div>
+          <div class="card"><h3>Behavioral Momentum</h3><small>Small, clear recommendations improve consistency.</small></div>
+          <div class="card"><h3>Reduced Friction</h3><small>Fewer unclear alerts and less manual interpretation.</small></div>
+          <div class="card"><h3>Community Reach</h3><small>Scalable digital support for diverse populations.</small></div>
+        </div>
+        <div class="right">
+          <span class="eyebrow">Page 10 · Impact</span>
+          <h2>Impact Measured in <span class="accent">Confidence and Outcomes</span></h2>
+          <p>The strongest impact is practical: fewer uncertain moments, better alignment with care goals, and more sustainable habits. The platform is built to improve both quality of life and measurable outcomes.</p>
+          <div class="actions">
+            <button class="btn" data-dir="prev">Previous Page</button>
+            <button class="btn primary" data-dir="next">Next Page</button>
+            <span class="page-indicator">10 / 12</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="page p11" data-index="10">
+      <article class="content">
+        <div class="left">
+          <span class="eyebrow">Page 11 · Roadmap</span>
+          <h2>Milestones for <span class="accent">Execution at Scale</span></h2>
+          <p>The roadmap balances speed and reliability through phased releases, measurable learning loops, and compliance-focused engineering to ensure trust as capabilities expand.</p>
+          <div class="actions">
+            <button class="btn" data-dir="prev">Previous Page</button>
+            <button class="btn primary" data-dir="next">Next Page</button>
+            <span class="page-indicator">11 / 12</span>
+          </div>
+        </div>
+        <div class="right">
+          <div class="metric"><strong>Phase 1</strong>Prototype validation with focused user cohort and telemetry baseline.</div>
+          <div class="metric"><strong>Phase 2</strong>Production beta with predictive guidance and secure collaboration tools.</div>
+          <div class="metric"><strong>Phase 3</strong>Scale integrations, model optimization, and broader deployment.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="page p12" data-index="11">
+      <article class="content">
+       
+        <div class="right">
+          <span class="eyebrow">Page 12 · Conclusion</span>
+          <h2>Conclusion and <span class="accent">Contact</span></h2>
+          <p>Thank you for exploring this concept. The future of companion health intelligence lies in systems that are proactive, transparent, and deeply user-centered. This is the direction we are building toward.</p>
+          <div class="actions">
+            <button class="btn" data-dir="prev">Previous Page</button>
+            <button class="btn primary" data-dir="next" disabled>Next Page</button>
+            <span class="page-indicator">12 / 12</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const site = document.getElementById("site");
+      const pages = Array.from(document.querySelectorAll(".page"));
+      const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
+      const total = pages.length;
+      let activeIndex = 0;
+      let activeLanguage = "de";
+
+      const englishTemplates = pages.map((page) => page.querySelector(".content").innerHTML);
+
+      const germanTemplates = [
+        `<div class="left">
+      <span class="eyebrow">Seite 1 · Vision</span>
+
+      <h1>
+        Mehr als KI-Assistenten
+        <span class="accent">Eine Vision fuer die Zukunft der kontinuierlichen Gesundheitsversorgung</span>
+      </h1>
+
+      <p>
+        Heute unterstuetzt KI Aerztinnen und Aerzte.
+        <br>
+        Morgen wird KI Patientinnen und Patienten kontinuierlich begleiten.
+      </p>
+
+      <p>
+        Eine Zukunft, in der Gesundheitsversorgung nicht nur reaktiv ist,
+        sondern immer praesent: verstehend, unterstuetzend
+        und mit personalisierter Orientierung im Alltag.
+      </p>
+
+      <div class="actions">
+        <button class="btn" data-dir="prev" disabled>
+          Vorherige Seite
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Vision entdecken
+        </button>
+
+        <span class="page-indicator">1 / 12</span>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="hero-visual">
+        <div class="card">
+          <h3>Patientin/Patient</h3>
+          <small>
+            Vernetzt, selbstbestimmt und kontinuierlich begleitet.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Aerztin/Arzt</h3>
+          <small>
+            Mehr Zeit fuer fundierte Entscheidungen und menschliche Naehe.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>KI Companion</h3>
+          <small>
+            Ein vertrauenswuerdiger digitaler Begleiter, der Gesundheitswege versteht.
+          </small>
+        </div>
+      </div>
+    </div>`,
+        `<div class="left">
+      <div class="metric">
+        <strong>Alternde Gesellschaft</strong>
+        <small>
+          Eine wachsende aeltere Bevoelkerung erhoeht den Bedarf an kontinuierlicher und personalisierter Versorgung.
+        </small>
+      </div>
+
+      <div class="metric">
+        <strong>Chronische Erkrankungen</strong>
+        <small>
+          Immer mehr Menschen leben laenger mit komplexen Erkrankungen und benoetigen laufende Begleitung.
+        </small>
+      </div>
+
+      <div class="metric">
+        <strong>Fachkraeftemangel im Gesundheitswesen</strong>
+        <small>
+          Begrenzte personelle Ressourcen erfordern intelligente Systeme, die menschliche Kapazitaeten erweitern.
+        </small>
+      </div>
+
+    </div>
+
+
+    <div class="right">
+
+      <span class="eyebrow">Seite 2 · Warum jetzt?</span>
+
+      <h2>
+        Warum jetzt?
+        <span class="accent">
+          Die Zukunft der Gesundheitsversorgung beschleunigt sich
+        </span>
+      </h2>
+
+      <p>
+        Das Gesundheitswesen durchlaeuft einen grundlegenden Wandel.
+        Alternde Gesellschaften, mehr chronische Erkrankungen und Fachkraeftemangel
+        schaffen Herausforderungen, die traditionelle Modelle allein nicht loesen.
+      </p>
+
+      <p>
+        Gleichzeitig erreichen kuenstliche Intelligenz, Robotik und intelligente Sensorik
+        einen Reifegrad, der eine neue Aera ermoeglicht:
+        <strong>kontinuierliche Versorgung.</strong>
+      </p>
+
+      <p class="highlight">
+        Die Frage ist nicht mehr, ob KI Teil der Gesundheitsversorgung wird,
+        sondern wer diese Zukunft gestaltet.
+      </p>
+
+
+      <div class="actions">
+        <button class="btn" data-dir="prev">
+          Vorherige Seite
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Naechste Seite
+        </button>
+
+        <span class="page-indicator">
+          2 / 12
+        </span>
+      </div>
+
+    </div>`,
+        `<div class="left">
+
+      <span class="eyebrow">Seite 3 · Fundament</span>
+
+      <h2>
+        CGM besitzt bereits
+        <span class="accent">das Fundament</span>
+      </h2>
+
+      <p>
+        Die Zukunft kontinuierlicher Gesundheitsversorgung beginnt nicht bei null.
+        CGM verbindet bereits medizinische Expertise, bewaehrte Loesungen,
+        digitale Infrastruktur und starke Verbindungen zwischen Patientinnen,
+        Praxen und medizinischen Workflows.
+      </p>
+
+      <p>
+        Der naechste Schritt ist, diese Staerken in einem intelligenten Oekosystem
+        zusammenzufuehren, das Patientinnen kontinuierlich begleitet und
+        Fachkraefte im Alltag wirksam unterstuetzt.
+      </p>
+
+      <p class="highlight">
+        Die Bausteine sind bereits vorhanden.
+      </p>
+
+
+      <div class="actions">
+        <button class="btn" data-dir="prev">
+          Vorherige Seite
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Naechste Seite
+        </button>
+
+        <span class="page-indicator">
+          3 / 12
+        </span>
+      </div>
+
+    </div>
+
+
+    <div class="right grid">
+
+      <div class="card">
+        <h3>Praxissoftware</h3>
+        <small>
+          Tiefe Integration in taegliche klinische Arbeitsablaeufe.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Medizinische Dokumentation</h3>
+        <small>
+          Strukturierte Gesundheitsdaten und klinisches Wissen.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Doku Assistant</h3>
+        <small>
+          KI-gestuetzte Dokumentation zur Entlastung im Alltag.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Telefon Assistant</h3>
+        <small>
+          Intelligente Kommunikation zwischen Praxen und Patientinnen.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Online-Rezeption</h3>
+        <small>
+          Digitale Zugangspunkte zwischen Patientinnen und Versorgung.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Cloud-Infrastruktur</h3>
+        <small>
+          Sichere und skalierbare Basis fuer intelligente Services.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Vertrauen & Sicherheit</h3>
+        <small>
+          Gesundheitskompetenz auf Basis von Zuverlaessigkeit und DSGVO-Konformitaet.
+        </small>
+      </div>
+
+    </div>`,
+        `<div class="left">
+
+      <span class="eyebrow">Seite 4 · Das fehlende Element</span>
+
+      <h2>
+        Das fehlende
+        <span class="accent">Element</span>
+      </h2>
+
+      <p>
+        Heute ist Gesundheitsversorgung besonders wirksam,
+        wenn Patientinnen mit ihren Aerztinnen und Versorgern verbunden sind.
+      </p>
+
+      <p>
+        Doch zwischen Terminen, Messungen und Versorgungsmomenten
+        fehlt oft eine intelligente Ebene, die kontinuierlich begleitet.
+      </p>
+
+      <div class="question-box">
+        <strong>
+          Wer unterstuetzt Patientinnen zwischen den Terminen?
+        </strong>
+      </div>
+
+
+      <p class="highlight">
+        Genau hier beginnt die naechste Generation der Gesundheitsversorgung.
+      </p>
+
+
+      <div class="actions">
+
+        <button class="btn" data-dir="prev">
+          Vorherige Seite
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Naechste Seite
+        </button>
+
+        <span class="page-indicator">
+          4 / 12
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="right grid">
+
+      <div class="card">
+        <h3>Waehren des Termins</h3>
+        <small>
+          Aerztliche Expertise, Diagnose und Therapieentscheidungen.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Nach dem Termin?</h3>
+        <small>
+          Patientinnen kehren mit offenen Fragen in den Alltag zurueck.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Fehlende Kontinuitaet</h3>
+        <small>
+          Kein intelligenter Begleiter verbindet Gesundheitsmomente.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Chance</h3>
+        <small>
+          Kontinuierliche Begleitung zwischen Patientinnen und Versorgung schaffen.
+        </small>
+      </div>
+
+    </div>`,
+        `<div class="left">
+
+      <span class="eyebrow">Seite 5 · KI Companion</span>
+
+      <h2>
+        KI
+        <span class="accent">Companion</span>
+      </h2>
+
+      <p>
+        Ein intelligenter, vertrauenswuerdiger und personalisierter Begleiter,
+        der Patientinnen jeden Tag unterstuetzt, nicht nur in Terminen.
+      </p>
+
+      <p>
+        Er versteht Gesundheitsverlaeufe, verknuepft Alltagssignale
+        und gibt Orientierung genau dann, wenn sie gebraucht wird.
+      </p>
+
+      <p>
+        Keine weitere App.
+        <br>
+        Kein weiteres Dashboard.
+        <br>
+        Ein kontinuierlicher Partner fuer Gesundheit.
+      </p>
+
+
+      <div class="actions">
+
+        <button class="btn" data-dir="prev">
+          Vorherige Seite
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Naechste Seite
+        </button>
+
+        <span class="page-indicator">
+          5 / 12
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="right grid">
+
+      <div class="card">
+        <h3>Immer verfuegbar</h3>
+        <small>
+          Kontinuierliche Unterstuetzung ueber klassische Versorgungsmomente hinaus.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Personalisiert</h3>
+        <small>
+          Passt sich individuell an Lebenssituation und Verlauf an.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Vertrauenswuerdig</h3>
+        <small>
+          Entwickelt, um Fachkraefte zu unterstuetzen, nicht zu ersetzen.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Menschzentrierte KI</h3>
+        <small>
+          Technologie wird zu klarer, verstaendlicher Orientierung.
+        </small>
+      </div>
+
+    </div>`,
+        `<div class="left">
+
+      <span class="eyebrow">Seite 6 · Ein Tag im Leben</span>
+
+      <h2>
+        Ein Tag begleitet vom
+        <span class="accent">KI Companion</span>
+      </h2>
+
+      <p>
+        Stellen wir uns eine Zukunft vor, in der Patientinnen zwischen Terminen
+        nicht allein sind. Ein verlaesslicher Begleiter unterstuetzt unaufdringlich den Alltag.
+      </p>
+
+
+      <div class="timeline">
+
+        <div class="moment">
+          <strong>Morgen</strong>
+          <span>
+            Erinnerungen an Medikation und sanfte Hinweise sorgen fuer einen sicheren Start.
+          </span>
+        </div>
+
+        <div class="moment">
+          <strong>Mittag</strong>
+          <span>
+            Eine Sprachinteraktion prueft das Befinden und bietet menschnahe Unterstuetzung.
+          </span>
+        </div>
+
+        <div class="moment">
+          <strong>Nachmittag</strong>
+          <span>
+            Veraenderungen in Verhalten, Stimmung oder Routinen werden frueh erkannt.
+          </span>
+        </div>
+
+        <div class="moment">
+          <strong>Abend</strong>
+          <span>
+            Angehoerige erhalten sinnvolle Updates und Sicherheit.
+          </span>
+        </div>
+
+        <div class="moment">
+          <strong>Nacht</strong>
+          <span>
+            Eine strukturierte Zusammenfassung unterstuetzt den klinischen Ueberblick.
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="actions">
+
+        <button class="btn" data-dir="prev">
+          Vorherige Seite
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Naechste Seite
+        </button>
+
+        <span class="page-indicator">
+          6 / 12
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="right">
+
+      <div class="card">
+        <h3>Kontinuierliche Begleitung</h3>
+        <small>
+          Versorgung endet nicht mit dem Termin.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Fruehes Verstaendnis</h3>
+        <small>
+          Kleine Veraenderungen werden sichtbar, bevor Krisen entstehen.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Vernetzte Versorgung</h3>
+        <small>
+          Patientinnen, Familien und Aerztinnen bleiben verbunden.
+        </small>
+      </div>
+
+    </div>`,
+        `<div class="left">
+
+      <span class="eyebrow">Seite 7 · Ueber Alzheimer hinaus</span>
+
+      <h2>
+        Mehr als eine Erkrankung.
+        <span class="accent">Eine Plattform fuer Gesundheit.</span>
+      </h2>
+
+      <p>
+        Alzheimer ist nur ein erstes Beispiel, wo kontinuierlich KI-gestuetzte
+        Versorgung spuerbaren Mehrwert schaffen kann.
+      </p>
+
+      <p>
+        Dieselbe intelligente Begleitebene kann Menschen auch bei
+        vielen weiteren chronischen Erkrankungen unterstuetzen.
+      </p>
+
+
+      <p class="highlight">
+        Keine Einzelloesung fuer eine Krankheit.
+        <br>
+        Eine skalierbare Gesundheitsplattform.
+      </p>
+
+
+      <div class="actions">
+
+        <button class="btn" data-dir="prev">
+          Vorherige Seite
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Naechste Seite
+        </button>
+
+        <span class="page-indicator">
+          7 / 12
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="right grid">
+
+      <div class="card">
+        <h3>Parkinson</h3>
+        <small>
+          Verlauf, Routinen und alltaegliche Herausforderungen begleiten.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Depression</h3>
+        <small>
+          Emotionales Wohlbefinden und Verhaltensveraenderungen unterstuetzen.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Herzinsuffizienz</h3>
+        <small>
+          Risiken durch kontinuierliche Muster frueh erkennen.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Diabetes</h3>
+        <small>
+          Glukose- und Lebensstil-Daten in persoenliche Orientierung ueberfuehren.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>COPD</h3>
+        <small>
+          Respiratorische Versorgung und fruehe Intervention unterstuetzen.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Onkologische Nachsorge</h3>
+        <small>
+          Betreuung ueber klinische Besuche hinaus verlaengern.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Altersmedizin</h3>
+        <small>
+          Sicheres und moeglichst selbststaendiges Leben ermoeglichen.
+        </small>
+      </div>
+
+    </div>`,
+        `<div class="left">
+
+      <span class="eyebrow">Seite 8 · Das Oekosystem</span>
+
+      <h2>
+        Eine intelligente Ebene.
+        <span class="accent">
+          Ein vernetztes Gesundheitsoekosystem.
+        </span>
+      </h2>
+
+      <p>
+        CGM KI Companion ist die intelligente Verbindungsschicht,
+        die Patientinnen, Fachkraefte, digitale Services und kuenftige
+        Technologien zu einem kontinuierlichen Oekosystem zusammenfuehrt.
+      </p>
+
+      <p class="highlight">
+        Von isolierten Loesungen zu vernetzter Intelligenz.
+      </p>
+
+      <div class="actions">
+        <button class="btn" data-dir="prev">
+          Vorherige Seite
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Naechste Seite
+        </button>
+
+        <span class="page-indicator">
+          8 / 12
+        </span>
+      </div>
+
+    </div>
+
+    <div class="right">
+
+      <div class="ecosystem-map">
+
+        <svg class="connections">
+          <line x1="300" y1="300" x2="300" y2="70"></line>
+          <line x1="300" y1="300" x2="520" y2="120"></line>
+          <line x1="300" y1="300" x2="540" y2="300"></line>
+          <line x1="300" y1="300" x2="520" y2="500"></line>
+          <line x1="300" y1="300" x2="300" y2="540"></line>
+          <line x1="300" y1="300" x2="80" y2="500"></line>
+          <line x1="300" y1="300" x2="60" y2="300"></line>
+          <line x1="300" y1="300" x2="80" y2="120"></line>
+          <line x1="300" y1="300" x2="300" y2="0"></line>
+          <line x1="300" y1="300" x2="540" y2="300"></line>
+        </svg>
+
+        <div class="card">
+          <h3>CGM KI Companion</h3>
+          <small>
+            Der intelligente Kern, der das Oekosystem verbindet.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Patientin/Patient</h3>
+          <small>
+            Personalisierte, kontinuierliche Unterstuetzung im Alltag.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Familie</h3>
+          <small>
+            Sinnvolle Einblicke und Sicherheit fuer Angehoerige.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Aerztin/Arzt</h3>
+          <small>
+            Kontinuierliche Einblicke fuer bessere Entscheidungen.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Telefon Assistant</h3>
+          <small>
+            Intelligente Kommunikation zwischen KI und Patientinnen.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Wearables</h3>
+          <small>
+            Kontinuierliche Gesundheitsdaten aus dem Alltag.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Smart-Home-Sensorik</h3>
+          <small>
+            Umgebungsdaten, die Sicherheit und Versorgung verbessern.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Zukuenftige Robotik</h3>
+          <small>
+            Bereit fuer die naechste Generation assistierter Versorgung.
+          </small>
+        </div>
+
+        <div class="card">
+          <h3>Doku Assistant</h3>
+          <small>
+            KI-gestuetzte Dokumentation im klinischen Workflow.
+          </small>
+        </div>
+
+      </div>
+
+    </div>`,
+        `<div class="left">
+
+      <span class="eyebrow">Seite 9 · Nutzen</span>
+
+      <h2>
+        Mehrwert fuer
+        <span class="accent">alle Beteiligten</span>
+      </h2>
+
+      <p>
+        KI Companion schafft Nutzen im gesamten Gesundheitsoekosystem:
+        fuer Patientinnen, fuer Fachkraefte und fuer CGM als Treiber
+        digitaler Gesundheitsversorgung.
+      </p>
+
+      <p class="highlight">
+        Dieselbe Plattform verbessert den Alltag von Patientinnen, liefert Behandlungsteams klarere Signale und schafft langfristigen strategischen Mehrwert fuer CGM.
+      </p>
+
+      <div class="actions">
+        <button class="btn" data-dir="prev">
+          Vorherige Seite
+        </button>
+
+        <button class="btn primary" data-dir="next">
+          Naechste Seite
+        </button>
+
+        <span class="page-indicator">
+          9 / 12
+        </span>
+      </div>
+
+    </div>
+
+    <div class="right grid">
+
+      <div class="card">
+        <h3>Patientinnen</h3>
+        <small>
+          ✓ <strong>Mehr Selbststaendigkeit</strong><br>
+          Alltag und Gesundheit besser eigenstaendig gestalten.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Mehr Sicherheit & Vertrauen</strong><br>
+          Kontinuierliche Unterstuetzung schafft Ruhe und Orientierung.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Hoehere Lebensqualitaet</strong><br>
+          Personalisierte Begleitung verbessert Wohlbefinden und langfristige Gesundheit.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>Aerztinnen und Aerzte</h3>
+        <small>
+          ✓ <strong>Kontinuierliche Patienteneinblicke</strong><br>
+          Laufende Informationen fuer ein tieferes Gesamtbild.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Besser fundierte Entscheidungen</strong><br>
+          Reichhaltigere Daten unterstuetzen praezisere Therapieentscheidungen.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Weniger administrative Last</strong><br>
+          Automatisierung schafft mehr Zeit fuer direkte Versorgung.
+        </small>
+      </div>
+
+      <div class="card">
+        <h3>CGM</h3>
+        <small>
+          ✓ <strong>KI-Loesungen der naechsten Generation</strong><br>
+          Ausbau des Portfolios mit intelligenten Gesundheitsinnovationen.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Staerkeres Gesundheitsoekosystem</strong><br>
+          Vernetzung von Patientinnen, Leistungserbringern und digitalen Services.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Nachhaltiger Wettbewerbsvorteil</strong><br>
+          Staerkung der Fuehrungsrolle in der digitalen Transformation.
+        </small>
+        <br>
+        <small>
+          ✓ <strong>Neue Umsatzpotenziale</strong><br>
+          Grundlage fuer kuenftige Geschaeftsmodelle und Mehrwertservices.
+        </small>
+      </div>
+
+    </div>`,
+        `<div class="left grid">
+          <div class="card"><h3>Klinische Sicherheit</h3><small>Strukturierte Trend-Zusammenfassungen unterstuetzen fundierte Gespraeche.</small></div>
+          <div class="card"><h3>Verhaltensdynamik</h3><small>Kleine, klare Empfehlungen verbessern die Umsetzung im Alltag.</small></div>
+          <div class="card"><h3>Weniger Reibung</h3><small>Weniger unklare Warnungen und weniger manuelle Interpretation.</small></div>
+          <div class="card"><h3>Skalierbare Reichweite</h3><small>Digitale Unterstuetzung fuer unterschiedliche Zielgruppen in grosser Breite.</small></div>
+        </div>
+        <div class="right">
+          <span class="eyebrow">Seite 10 · Wirkung</span>
+          <h2>Wirkung messbar in <span class="accent">Vertrauen und Ergebnissen</span></h2>
+          <p>Der staerkste Effekt ist praktisch: weniger unsichere Momente, bessere Ausrichtung auf Versorgungsziele und stabilere Gewohnheiten. Die Plattform verbessert Lebensqualitaet und messbare Outcomes zugleich.</p>
+          <div class="actions">
+            <button class="btn" data-dir="prev">Vorherige Seite</button>
+            <button class="btn primary" data-dir="next">Naechste Seite</button>
+            <span class="page-indicator">10 / 12</span>
+          </div>
+        </div>`,
+        `<div class="left">
+          <span class="eyebrow">Seite 11 · Roadmap</span>
+          <h2>Meilensteine fuer <span class="accent">skalierbare Umsetzung</span></h2>
+          <p>Die Roadmap verbindet Tempo und Verlaesslichkeit durch stufenweise Releases, messbare Lernschleifen und compliance-orientierte Entwicklung, damit Vertrauen mit den Faehigkeiten mitwaechst.</p>
+          <div class="actions">
+            <button class="btn" data-dir="prev">Vorherige Seite</button>
+            <button class="btn primary" data-dir="next">Naechste Seite</button>
+            <span class="page-indicator">11 / 12</span>
+          </div>
+        </div>
+        <div class="right">
+          <div class="metric"><strong>Phase 1</strong>Validierung des Prototyps mit fokussierter Nutzergruppe und Telemetrie-Basis.</div>
+          <div class="metric"><strong>Phase 2</strong>Produktionsnahe Beta mit praediktiver Orientierung und sicheren Kollaborationstools.</div>
+          <div class="metric"><strong>Phase 3</strong>Skalierung der Integrationen, Modelloptimierung und breiter Rollout.</div>
+        </div>`,
+        `<div class="right">
+          <span class="eyebrow">Seite 12 · Fazit</span>
+          <h2>Fazit und <span class="accent">Kontakt</span></h2>
+          <p>Danke, dass Sie dieses Konzept erkundet haben. Die Zukunft intelligenter Gesundheitsbegleitung liegt in Systemen, die proaktiv, transparent und konsequent menschenzentriert sind. In diese Richtung bauen wir weiter.</p>
+          <div class="actions">
+            <button class="btn" data-dir="prev">Vorherige Seite</button>
+            <button class="btn primary" data-dir="next" disabled>Naechste Seite</button>
+            <span class="page-indicator">12 / 12</span>
+          </div>
+        </div>`
+      ];
+
+      function clampIndex(index) {
+        return Math.max(0, Math.min(total - 1, index));
+      }
+
+      function goToPage(index) {
+        const safeIndex = clampIndex(index);
+        activeIndex = safeIndex;
+        site.scrollTo({
+          left: safeIndex * site.clientWidth,
+          behavior: "smooth"
+        });
+      }
+
+      function updateButtons() {
+        pages.forEach((page, index) => {
+          const prev = page.querySelector('[data-dir="prev"]');
+          const next = page.querySelector('[data-dir="next"]');
+          if (prev) prev.disabled = index === 0;
+          if (next) next.disabled = index === total - 1;
+        });
+      }
+
+      function setLanguage(lang) {
+        activeLanguage = lang === "en" ? "en" : "de";
+
+        pages.forEach((page, index) => {
+          const content = page.querySelector(".content");
+          const translated = activeLanguage === "de" ? germanTemplates[index] : englishTemplates[index];
+          if (content && translated) {
+            content.innerHTML = translated;
+          }
+        });
+
+        langButtons.forEach((button) => {
+          const isActive = button.dataset.lang === activeLanguage;
+          button.classList.toggle("is-active", isActive);
+          button.setAttribute("aria-pressed", String(isActive));
+        });
+
+        updateButtons();
+      }
+
+      site.addEventListener("click", (event) => {
+        const button = event.target.closest(".btn");
+        if (!button) return;
+
+        const page = button.closest(".page");
+        if (!page) return;
+
+        const index = Number(page.dataset.index);
+        const direction = button.getAttribute("data-dir");
+        if (direction === "next") goToPage(index + 1);
+        if (direction === "prev") goToPage(index - 1);
+      });
+
+      document.addEventListener("click", (event) => {
+        const langButton = event.target.closest(".lang-btn");
+        if (!langButton) return;
+        const lang = langButton.getAttribute("data-lang");
+        setLanguage(lang);
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              pages.forEach((p) => p.classList.remove("is-active"));
+              entry.target.classList.add("is-active");
+              activeIndex = Number(entry.target.dataset.index);
+            }
+          });
+        },
+        {
+          root: site,
+          threshold: 0.65
+        }
+      );
+
+      pages.forEach((page) => observer.observe(page));
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") goToPage(activeIndex + 1);
+        if (event.key === "ArrowLeft") goToPage(activeIndex - 1);
+      });
+
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          site.scrollTo({ left: activeIndex * site.clientWidth, behavior: "auto" });
+        }, 120);
+      });
+
+      setLanguage("de");
+    })();
+  </script>
+</body>
+</html>
